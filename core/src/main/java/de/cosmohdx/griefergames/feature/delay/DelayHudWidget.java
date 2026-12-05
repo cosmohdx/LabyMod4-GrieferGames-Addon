@@ -6,15 +6,16 @@ import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidgetConfig;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextLine;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.resources.ResourceLocation;
-import net.labymod.api.util.I18n;
 import java.util.concurrent.TimeUnit;
 
 public class DelayHudWidget extends TextHudWidget<TextHudWidgetConfig> {
+  public static final String ID = "gg_delay";
+
   private GrieferGames griefergames;
   private TextLine line;
 
   public DelayHudWidget(GrieferGames griefergames) {
-    super("gg_delay");
+    super(ID);
     this.griefergames = griefergames;
 
     bindCategory(griefergames.getHudWidgetCategory());
@@ -24,7 +25,7 @@ public class DelayHudWidget extends TextHudWidget<TextHudWidgetConfig> {
   @Override
   public void load(TextHudWidgetConfig config) {
     super.load(config);
-    line = createLine(I18n.translate(griefergames.namespace()+".hudWidget.gg_delay.name"), "0s");
+    line = createLine(griefergames.hudWidgetLabel(ID), "0s");
   }
 
   @Override

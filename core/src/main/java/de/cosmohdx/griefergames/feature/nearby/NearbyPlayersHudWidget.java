@@ -17,6 +17,8 @@ import net.labymod.api.util.I18n;
 
 public class NearbyPlayersHudWidget extends SimpleHudWidget<HudWidgetConfig> {
 
+  public static final String ID = "gg_nearby_players";
+
   private static final int ICON_SIZE = 12;
   private static final int GAP = 2;
   private static final int ROW_GAP = 1;
@@ -25,7 +27,7 @@ public class NearbyPlayersHudWidget extends SimpleHudWidget<HudWidgetConfig> {
   private final NearbyPlayersService service;
 
   public NearbyPlayersHudWidget(GrieferGames griefergames, NearbyPlayersService service) {
-    super("gg_nearby_players", HudWidgetConfig.class);
+    super(ID, HudWidgetConfig.class);
     this.griefergames = griefergames;
     this.service = service;
     bindCategory(griefergames.getHudWidgetCategory());
@@ -90,7 +92,7 @@ public class NearbyPlayersHudWidget extends SimpleHudWidget<HudWidgetConfig> {
   }
 
   private String headerText(int count) {
-    return I18n.translate(this.griefergames.namespace() + ".hudWidget.gg_nearby_players.name") + ": " + count;
+    return I18n.translate(this.griefergames.namespace() + ".hudWidget." + ID + ".name") + ": " + count;
   }
 
   private static Component line(NearbyPlayer player, boolean showDistance) {

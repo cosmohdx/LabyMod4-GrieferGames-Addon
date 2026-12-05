@@ -6,14 +6,15 @@ import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidgetConfig;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextLine;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.resources.ResourceLocation;
-import net.labymod.api.util.I18n;
 
 public class SubServerHUDWidget extends TextHudWidget<TextHudWidgetConfig> {
+  public static final String ID = "gg_subserver";
+
   private GrieferGames griefergames;
   private TextLine line;
 
   public SubServerHUDWidget(GrieferGames griefergames) {
-    super("gg_subserver");
+    super(ID);
     this.griefergames = griefergames;
 
     bindCategory(griefergames.getHudWidgetCategory());
@@ -27,7 +28,7 @@ public class SubServerHUDWidget extends TextHudWidget<TextHudWidgetConfig> {
   public void load(TextHudWidgetConfig config) {
     super.load(config);
     line = createLine(
-        I18n.translate(griefergames.namespace() + ".hudWidget.gg_subserver.name"),
+        griefergames.hudWidgetLabel(ID),
         displayValue());
   }
 

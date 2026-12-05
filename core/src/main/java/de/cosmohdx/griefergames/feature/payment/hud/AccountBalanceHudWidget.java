@@ -42,7 +42,7 @@ abstract class AccountBalanceHudWidget extends TextHudWidget<MoneyHudWidgetConfi
   public void load(MoneyHudWidgetConfig config) {
     super.load(config);
     this.line = createLine(
-        I18n.translate(this.griefergames.namespace() + ".hudWidget." + this.widgetId + ".name"),
+        this.griefergames.hudWidgetLabel(this.widgetId),
         this.render(this.editorAmount, config)
     );
   }

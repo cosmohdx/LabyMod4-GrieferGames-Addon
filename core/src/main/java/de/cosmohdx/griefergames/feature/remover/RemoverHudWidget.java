@@ -6,9 +6,11 @@ import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidgetConfig;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextLine;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.resources.ResourceLocation;
-import net.labymod.api.util.I18n;
 
 public class RemoverHudWidget extends TextHudWidget<TextHudWidgetConfig> {
+
+  public static final String ITEMS_ID = "gg_item_remover";
+  public static final String ENTITIES_ID = "gg_entity_remover";
 
   private final GrieferGames griefergames;
   private final String widgetId;
@@ -25,18 +27,18 @@ public class RemoverHudWidget extends TextHudWidget<TextHudWidgetConfig> {
   }
 
   public static RemoverHudWidget items(GrieferGames griefergames) {
-    return new RemoverHudWidget(griefergames, "gg_item_remover", "textures/itemremover.png", true);
+    return new RemoverHudWidget(griefergames, ITEMS_ID, "textures/itemremover.png", true);
   }
 
   public static RemoverHudWidget entities(GrieferGames griefergames) {
-    return new RemoverHudWidget(griefergames, "gg_entity_remover", "textures/mobremover.png", false);
+    return new RemoverHudWidget(griefergames, ENTITIES_ID, "textures/mobremover.png", false);
   }
 
   @Override
   public void load(TextHudWidgetConfig config) {
     super.load(config);
     this.line = createLine(
-        I18n.translate(this.griefergames.namespace() + ".hudWidget." + this.widgetId + ".name"),
+        this.griefergames.hudWidgetLabel(this.widgetId),
         "1:30");
   }
 

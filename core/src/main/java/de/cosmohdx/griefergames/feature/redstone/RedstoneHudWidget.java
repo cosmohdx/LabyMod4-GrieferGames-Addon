@@ -1,6 +1,7 @@
 package de.cosmohdx.griefergames.feature.redstone;
 
 import de.cosmohdx.griefergames.GrieferGames;
+import net.labymod.api.client.component.Component;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidget;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidgetConfig;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextLine;
@@ -10,11 +11,13 @@ import net.labymod.api.util.I18n;
 
 public class RedstoneHudWidget extends TextHudWidget<TextHudWidgetConfig> {
 
+  public static final String ID = "gg_redstone";
+
   private final GrieferGames griefergames;
   private TextLine line;
 
   public RedstoneHudWidget(GrieferGames griefergames) {
-    super("gg_redstone");
+    super(ID);
     this.griefergames = griefergames;
 
     bindCategory(griefergames.getHudWidgetCategory());
@@ -25,8 +28,8 @@ public class RedstoneHudWidget extends TextHudWidget<TextHudWidgetConfig> {
   public void load(TextHudWidgetConfig config) {
     super.load(config);
     line = createLine(
-        I18n.translate(griefergames.namespace() + ".hudWidget.gg_redstone.name"),
-        I18n.translate(griefergames.namespace() + ".messages.off")
+        griefergames.hudWidgetLabel(ID),
+        Component.translatable(griefergames.namespace() + ".messages.off")
     );
   }
 
