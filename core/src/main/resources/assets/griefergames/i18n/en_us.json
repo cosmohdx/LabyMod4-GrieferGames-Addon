@@ -612,10 +612,6 @@
           "description": "Writes incoming payloads to the log, including ones dropped before the join flag is set."
         }
       },
-      "openWebsite": {
-        "name": "Website",
-        "text": "Open"
-      },
       "openGithub": {
         "name": "GitHub",
         "description": "Opens the addon's GitHub repository.",
@@ -646,11 +642,6 @@
     },
     "notifications": {
       "generalError": "An error occurred, please check the chat.",
-      "addonLoaded": "GrieferGames Addon {version} loaded.",
-      "update": {
-        "available": "An update to version {version} is available",
-        "ready": "On the next restart the addon will be updated to version {version}"
-      },
       "bank": {
         "title": "Bank",
         "deposit": "You deposited {amount} into your bank account.",
@@ -675,10 +666,12 @@
     },
     "hudWidget": {
       "gg_income": {
-        "name": "Income"
+        "name": "Income",
+        "description": "Received minus sent payments in this session."
       },
       "gg_balance": {
         "name": "Balance",
+        "description": "Shows your current cash balance.",
         "showCents": {
           "name": "Show cents",
           "description": "Show two decimal places."
@@ -694,6 +687,7 @@
       },
       "gg_bank": {
         "name": "Bank balance",
+        "description": "Shows your current bank balance.",
         "showCents": {
           "name": "Show cents",
           "description": "Show two decimal places."
@@ -717,48 +711,61 @@
       },
       "gg_nickname": {
         "name": "Nickname",
+        "description": "Shows the nickname you are currently using.",
         "defaultValue": "No nickname"
       },
       "gg_redstone": {
-        "name": "Redstone"
+        "name": "Redstone",
+        "description": "Shows whether redstone is turned on on this CityBuild."
       },
       "gg_fly": {
-        "name": "Fly"
+        "name": "Fly",
+        "description": "Shows whether you are allowed to fly."
       },
       "gg_delay": {
-        "name": "Delay"
+        "name": "Delay",
+        "description": "Time left until you can join a CityBuild again."
       },
       "gg_booster": {
         "name": "Booster",
+        "description": "Active boosters and their remaining time.",
         "break": "Break",
         "drops": "Drops",
         "experience": "Experience",
         "fly": "Fly",
         "mob": "Mob",
         "nameColor": {
-          "name": "Name color"
+          "name": "Name color",
+          "description": "Color of the booster name in the HUD."
         },
         "durationColor": {
-          "name": "Duration color"
+          "name": "Duration color",
+          "description": "Color of the remaining time in the HUD."
         },
         "amplifierColor": {
-          "name": "Amplifier color"
+          "name": "Amplifier color",
+          "description": "Color of the multiplier in the HUD."
         }
       },
       "gg_subserver": {
-        "name": "Subserver"
+        "name": "Subserver",
+        "description": "Shows the subserver you are on."
       },
       "gg_item_remover": {
-        "name": "Item remover"
+        "name": "Item remover",
+        "description": "Time until the next item remover."
       },
       "gg_entity_remover": {
-        "name": "Mob remover"
+        "name": "Mob remover",
+        "description": "Time until the next mob remover."
       },
       "gg_block_of_the_day": {
-        "name": "Block of the Day"
+        "name": "Block of the Day",
+        "description": "Today's block of the day and how many of it you have collected."
       },
       "gg_nearby_players": {
-        "name": "Nearby players"
+        "name": "Nearby players",
+        "description": "Lists the players near you."
       }
     },
     "itemlist": {
@@ -772,12 +779,21 @@
       "close": "Close",
       "network": "{network} network"
     },
+    "wiki": {
+      "search": "Search the wiki…",
+      "loading": "Loading wiki…",
+      "connecting": "Connecting to the wiki…",
+      "loadingTab": "Loading {tab}…",
+      "unreachable": "Wiki not reachable: {error}",
+      "live": "{tab} · Live wiki",
+      "empty": "No matching articles",
+      "tab": {
+        "general": "General",
+        "legacy": "1.8",
+        "cloud": "Cloud"
+      }
+    },
     "region_type": {
-      "citybuild": "Citybuild",
-      "farm": "Farmworld",
-      "jail": "Jail",
-      "event": "Event",
-      "minigame": "Minigames",
       "with_name": {
         "citybuild": "Citybuild %s",
         "farm": "Farmworld %s",
