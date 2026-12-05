@@ -283,4 +283,13 @@ public class GrieferGames extends LabyAddon<GrieferGamesConfig> {
   public HudWidgetCategory getHudWidgetCategory() {
     return hudWidgetCategory;
   }
+
+  /**
+   * Line label for a text hud widget. LabyMod loads hud widgets while the addon is being enabled,
+   * often before the addon's language files are loaded, so the label has to stay translatable
+   * instead of being translated once in {@code load()}.
+   */
+  public Component hudWidgetLabel(String widgetId) {
+    return Component.translatable(this.namespace() + ".hudWidget." + widgetId + ".name");
+  }
 }

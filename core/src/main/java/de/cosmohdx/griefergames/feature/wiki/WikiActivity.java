@@ -2,6 +2,7 @@ package de.cosmohdx.griefergames.feature.wiki;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
@@ -21,11 +22,13 @@ import net.labymod.api.client.gui.screen.widget.widgets.layout.ScrollWidget;
 import net.labymod.api.client.gui.screen.widget.widgets.layout.list.VerticalListWidget;
 import net.labymod.api.client.gui.screen.widget.widgets.renderer.IconWidget;
 import net.labymod.api.client.gui.screen.widget.attributes.ObjectFitType;
+import net.labymod.api.util.I18n;
 
 /** Compact native reader for the live GrieferGames wiki. */
 @AutoActivity
 @Link("wiki.lss")
 public final class WikiActivity extends SimpleActivity {
+  private static final String I18N = "griefergames.wiki.";
   private static WikiActivity current;
   private WikiSite.Tab tab = WikiSite.Tab.GENERAL;
   private WikiSite.Page page;
@@ -52,17 +55,17 @@ public final class WikiActivity extends SimpleActivity {
     this.showTabs();
     TextFieldWidget search = new TextFieldWidget();
     search.addId("wiki-search");
-    search.placeholder(Component.text("Wiki durchsuchen…"));
+    search.placeholder(Component.translatable(I18N + "search"));
     search.setText(this.searchText);
     search.updateListener(value -> { this.searchText = value; this.showNavigation(); });
     this.document().addChild(search);
-    this.title = ComponentWidget.text("Wiki wird geladen…");
+    this.title = ComponentWidget.i18n(I18N + "loading");
     this.title.addId("wiki-article-title");
     this.document().addChild(this.title);
     this.description = ComponentWidget.text("");
     this.description.addId("wiki-description");
     this.document().addChild(this.description);
-    this.status = ComponentWidget.text("Verbinde mit dem Wiki…");
+    this.status = ComponentWidget.i18n(I18N + "connecting");
     this.status.addId("wiki-status");
     this.document().addChild(this.status);
     this.showRoute(this.route);
@@ -87,12 +90,20 @@ public final class WikiActivity extends SimpleActivity {
       WikiPanelWidget widget = new WikiPanelWidget(active ? 0xFFEC7900 : 0xFF292929, 0, 6);
       widget.addId(switch (option) { case GENERAL -> "wiki-general"; case LEGACY -> "wiki-legacy"; case CLOUD -> "wiki-cloud"; });
       widget.setPressable(() -> this.showRoute(option.route));
-      ComponentWidget label = ComponentWidget.text(option.label);
+      ComponentWidget label = ComponentWidget.i18n(tabKey(option));
       label.addId(active ? "wiki-tab-active" : "wiki-tab-label");
       widget.addChild(label);
       this.tabWidgets[index] = widget;
       this.document().addChildInitialized(widget);
     }
+  }
+
+  private static String tabKey(WikiSite.Tab tab) {
+    return I18N + "tab." + tab.name().toLowerCase(Locale.ROOT);
+  }
+
+  private static String tabLabel(WikiSite.Tab tab) {
+    return I18n.translate(tabKey(tab));
   }
 
   static void navigate(String route) {
@@ -104,15 +115,15 @@ public final class WikiActivity extends SimpleActivity {
     this.route = next;
     this.tab = WikiSite.Tab.fromRoute(next);
     this.showTabs();
-    this.title.setText("Wiki wird geladen…");
+    this.title.setText(I18n.translate(I18N + "loading"));
     this.description.setText("");
-    this.status.setText("Lade " + this.tab.label + "…");
+    this.status.setText(I18n.translate(I18N + "loadingTab").replace("{tab}", tabLabel(this.tab)));
     this.clearArticle();
     int requested = ++this.generation;
     WikiSite.load(next, result -> {
       if (this.closed || this.status == null || requested != this.generation) return;
       if (result.page() == null) {
-        this.status.setText("Wiki nicht erreichbar: " + result.error());
+        this.status.setText(I18n.translate(I18N + "unreachable").replace("{error}", String.valueOf(result.error())));
         return;
       }
       this.page = result.page();
@@ -120,7 +131,7 @@ public final class WikiActivity extends SimpleActivity {
       this.showTabs();
       this.title.setText(this.page.title());
       this.description.setText(this.page.description());
-      this.status.setText(this.tab.label + " · Live-Wiki");
+      this.status.setText(I18n.translate(I18N + "live").replace("{tab}", tabLabel(this.tab)));
       this.expandAncestors();
       this.showNavigation();
       this.renderArticle();
@@ -188,7 +199,7 @@ public final class WikiActivity extends SimpleActivity {
       shown++;
     }
     if (shown == 0) {
-      ComponentWidget empty = ComponentWidget.text("Keine passenden Artikel");
+      ComponentWidget empty = ComponentWidget.i18n(I18N + "empty");
       empty.addId("wiki-empty");
       entries.addChild(empty);
     }

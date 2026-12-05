@@ -4,15 +4,16 @@ import de.cosmohdx.griefergames.GrieferGames;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidget;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextHudWidgetConfig;
 import net.labymod.api.client.gui.hud.hudwidget.text.TextLine;
-import net.labymod.api.util.I18n;
 
 public class BlockOfTheDayHudWidget extends TextHudWidget<TextHudWidgetConfig> {
+
+  public static final String ID = "gg_block_of_the_day";
 
   private final GrieferGames griefergames;
   private TextLine line;
 
   public BlockOfTheDayHudWidget(GrieferGames griefergames) {
-    super("gg_block_of_the_day");
+    super(ID);
     this.griefergames = griefergames;
     bindCategory(griefergames.getHudWidgetCategory());
   }
@@ -21,7 +22,7 @@ public class BlockOfTheDayHudWidget extends TextHudWidget<TextHudWidgetConfig> {
   public void load(TextHudWidgetConfig config) {
     super.load(config);
     this.line = createLine(
-        I18n.translate(this.griefergames.namespace() + ".hudWidget.gg_block_of_the_day.name"),
+        this.griefergames.hudWidgetLabel(ID),
         "Diamond Ore (3)");
   }
 

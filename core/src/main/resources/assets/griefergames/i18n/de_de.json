@@ -612,10 +612,6 @@
           "description": "Schreibt ankommende Payloads ins Log, auch wenn sie vor dem Join verworfen werden."
         }
       },
-      "openWebsite": {
-        "name": "Website",
-        "text": "Öffnen"
-      },
       "openGithub": {
         "name": "GitHub",
         "description": "Öffnet das GitHub-Repository des Addons.",
@@ -632,12 +628,12 @@
       "on": "AN",
       "off": "AUS",
       "advancedChatWarning": "Erweiterter Chat ist aktuell deaktiviert. Diese Funktion ist notwendig, damit das Addon ordnungsgemäß funktionieren kann. Gehe bitte in den LabyMod Einstellungen --> Ingame und aktiviere dort Erweiterter Chat.",
-      "hoverIgnoreListEntry": "Klicken zum nicht mehr ignorieren",
-      "fakeMoney": "Die Zahlung von {player} in höhe von {amount} wurde als fake Money erkannt.",
+      "hoverIgnoreListEntry": "Klicken, um nicht mehr zu ignorieren",
+      "fakeMoney": "Die Zahlung von {player} in Höhe von {amount} wurde als Fake-Money erkannt.",
       "verifiedPayment": "Verifizierte Zahlung",
-      "clickToReply": "Klicken zum antworten",
+      "clickToReply": "Klicken zum Antworten",
       "citybuildJoin": "Du bist nun auf {citybuild}.",
-      "afkMessage": "Du wurdest als AFk erkannt.",
+      "afkMessage": "Du wurdest als AFK erkannt.",
       "afkBackMessage": "Du wurdest als wieder zurück erkannt.",
       "commandFailure": "Hast du dich vertippt? Wenn nicht, sende die Nachricht nochmal.",
       "plotBordersOn": "Plot-Grenzen eingeschaltet.",
@@ -646,18 +642,13 @@
     },
     "notifications": {
       "generalError": "Ein Fehler ist aufgetreten, weitere Informationen im Chat.",
-      "addonLoaded": "GrieferGames Addon {version} geladen.",
-      "update": {
-        "available": "Ein Update auf Version {version} ist verfügbar",
-        "ready": "Beim nächsten Neustart wird das Addon auf Version {version} aktuellisiert."
-      },
       "bank": {
         "title": "Bank",
-        "deposit": "Du hast {amount} auf dein Bankkonto eingezahlt",
+        "deposit": "Du hast {amount} auf dein Bankkonto eingezahlt.",
         "withdraw": "Du hast {amount} von deinem Bankkonto abgehoben."
       },
       "payment": {
-        "title": "Payment",
+        "title": "Zahlung",
         "receive": "Du hast {amount} von {player} erhalten.",
         "pay": "Du hast {amount} an {player} bezahlt.",
         "moneydrop": "Du hast einen MoneyDrop von {amount} erhalten"
@@ -675,10 +666,12 @@
     },
     "hudWidget": {
       "gg_income": {
-        "name": "Einnahmen"
+        "name": "Einnahmen",
+        "description": "Erhaltene minus gesendete Zahlungen in dieser Sitzung."
       },
       "gg_balance": {
         "name": "Kontostand",
+        "description": "Zeigt deinen aktuellen Kontostand.",
         "showCents": {
           "name": "Cent anzeigen",
           "description": "Zwei Nachkommastellen anzeigen."
@@ -694,6 +687,7 @@
       },
       "gg_bank": {
         "name": "Bankguthaben",
+        "description": "Zeigt dein aktuelles Bankguthaben.",
         "showCents": {
           "name": "Cent anzeigen",
           "description": "Zwei Nachkommastellen anzeigen."
@@ -717,19 +711,24 @@
       },
       "gg_nickname": {
         "name": "Nickname",
+        "description": "Zeigt deinen aktuellen Nickname.",
         "defaultValue": "Kein Nickname"
       },
       "gg_redstone": {
-        "name": "Redstone"
+        "name": "Redstone",
+        "description": "Zeigt, ob Redstone auf diesem CityBuild eingeschaltet ist."
       },
       "gg_fly": {
-        "name": "Fliegen"
+        "name": "Fliegen",
+        "description": "Zeigt, ob du gerade fliegen darfst."
       },
       "gg_delay": {
-        "name": "Wartezeit"
+        "name": "Wartezeit",
+        "description": "Restzeit, bis du wieder einen CityBuild betreten kannst."
       },
       "gg_booster": {
         "name": "Booster",
+        "description": "Aktive Booster und ihre Restzeit.",
         "break": "Abbau",
         "drops": "Drops",
         "experience": "Erfahrung",
@@ -749,19 +748,24 @@
         }
       },
       "gg_subserver": {
-        "name": "Unterserver"
+        "name": "Unterserver",
+        "description": "Zeigt den Unterserver, auf dem du gerade bist."
       },
       "gg_item_remover": {
-        "name": "ItemRemover"
+        "name": "ItemRemover",
+        "description": "Zeit bis zum nächsten ItemRemover."
       },
       "gg_entity_remover": {
-        "name": "MobRemover"
+        "name": "MobRemover",
+        "description": "Zeit bis zum nächsten MobRemover."
       },
       "gg_block_of_the_day": {
-        "name": "Block des Tages"
+        "name": "Block des Tages",
+        "description": "Der heutige Block des Tages und wie viele du davon gesammelt hast."
       },
       "gg_nearby_players": {
-        "name": "Spieler in der Nähe"
+        "name": "Spieler in der Nähe",
+        "description": "Listet die Spieler in deiner Nähe auf."
       }
     },
     "itemlist": {
@@ -775,12 +779,21 @@
       "close": "Schließen",
       "network": "{network} Netzwerk"
     },
+    "wiki": {
+      "search": "Wiki durchsuchen…",
+      "loading": "Wiki wird geladen…",
+      "connecting": "Verbinde mit dem Wiki…",
+      "loadingTab": "Lade {tab}…",
+      "unreachable": "Wiki nicht erreichbar: {error}",
+      "live": "{tab} · Live-Wiki",
+      "empty": "Keine passenden Artikel",
+      "tab": {
+        "general": "Allgemein",
+        "legacy": "1.8",
+        "cloud": "Cloud"
+      }
+    },
     "region_type": {
-      "citybuild": "Citybuild",
-      "farm": "Farmwelt",
-      "jail": "Gefängnis",
-      "event": "Event",
-      "minigame": "Minigames",
       "with_name": {
         "citybuild": "Citybuild %s",
         "farm": "Farmwelt %s",

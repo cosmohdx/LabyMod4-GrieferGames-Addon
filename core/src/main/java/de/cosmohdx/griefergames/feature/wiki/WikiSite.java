@@ -32,10 +32,9 @@ final class WikiSite {
   });
 
   enum Tab {
-    GENERAL("Allgemein", "/allgemein"), LEGACY("1.8", "/1-8"), CLOUD("Cloud", "/cloud");
-    final String label;
+    GENERAL("/allgemein"), LEGACY("/1-8"), CLOUD("/cloud");
     final String route;
-    Tab(String label, String route) { this.label = label; this.route = route; }
+    Tab(String route) { this.route = route; }
     static Tab fromRoute(String route) {
       if (route.startsWith("/1-8")) return LEGACY;
       if (route.startsWith("/cloud")) return CLOUD;

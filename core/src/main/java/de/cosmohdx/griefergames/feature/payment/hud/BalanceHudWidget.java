@@ -5,10 +5,12 @@ import java.math.BigDecimal;
 
 public class BalanceHudWidget extends AccountBalanceHudWidget {
 
+  public static final String ID = "gg_balance";
+
   public BalanceHudWidget(GrieferGames griefergames) {
     super(
         griefergames,
-        "gg_balance",
+        ID,
         "textures/hud/economy_cash.png",
         new BigDecimal("12345.67"),
         () -> griefergames.balances().cashKnown(),

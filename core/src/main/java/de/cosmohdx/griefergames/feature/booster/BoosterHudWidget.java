@@ -17,10 +17,12 @@ import net.labymod.api.configuration.loader.property.ConfigProperty;
 import java.util.List;
 
 public class BoosterHudWidget extends SimpleHudWidget<BoosterHudWidget.BoosterHudWidgetConfig> {
+  public static final String ID = "gg_booster";
+
   private final GrieferGames griefergames;
 
   public BoosterHudWidget(GrieferGames griefergames) {
-    super("gg_booster", BoosterHudWidgetConfig.class);
+    super(ID, BoosterHudWidgetConfig.class);
     this.griefergames = griefergames;
 
     bindCategory(griefergames.getHudWidgetCategory());
